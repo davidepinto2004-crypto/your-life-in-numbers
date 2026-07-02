@@ -277,7 +277,7 @@
   // ---- Manual high-value ad units (mounted only when slot IDs are set in config) ----
   function mountAd(container) {
     if (!container || container.dataset.mounted) return;
-    if (container.offsetParent === null) return;            // skip if not visible yet
+    if (container.closest(".hidden")) return;               // results section not revealed yet
     const ads = (window.SITE_CONFIG || {}).adsense || {};
     const pos = container.getAttribute("data-ad-position");
     const slotId = ads.slots && ads.slots[pos];

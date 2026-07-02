@@ -202,6 +202,7 @@ input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); curso
 /* ===== Ads ===== */
 .ad-slot { margin: 20px 0; text-align: center; overflow: hidden; }
 .ad-slot:empty { display: none; }   /* nothing shown until an ad is mounted */
+.ad-slot:has(ins[data-ad-status="unfilled"]) { display: none; }   /* no gap if Google returns no ad */
 
 /* ===== Info / content section ===== */
 .info { margin-top: 8px; }
