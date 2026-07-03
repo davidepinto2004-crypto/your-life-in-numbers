@@ -290,10 +290,20 @@
   }
   function mountAds() { document.querySelectorAll(".ad-slot").forEach(mountAd); }
 
+  // ---- Donations (Stripe Payment Link, shown only when set in config) ----
+  function mountDonations() {
+    const url = ((window.SITE_CONFIG || {}).donations || {}).paymentLink;
+    if (!url) return;
+    const box = $("#donate-box"), link = $("#donate-link"), foot = $("#donate-footer");
+    if (box && link) { link.href = url; box.classList.remove("hidden"); }
+    if (foot) { foot.href = url; foot.classList.remove("hidden"); }
+  }
+
   // ---- Startup ----
   document.addEventListener("DOMContentLoaded", () => {
     loadIntegrations();
     mountAds();
+    mountDonations();
 
     $("#life-form").addEventListener("submit", (e) => {
       e.preventDefault();
