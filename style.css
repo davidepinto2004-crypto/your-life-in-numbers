@@ -31,6 +31,7 @@ body {
 
 /* ===== Hero ===== */
 .hero { text-align: center; padding: 48px 0 28px; }
+.site-logo { width: min(430px, 92%); height: auto; display: inline-block; }
 .hero h1 {
   font-size: clamp(1.9rem, 6vw, 3rem);
   background: linear-gradient(90deg, var(--accent), var(--accent2));
