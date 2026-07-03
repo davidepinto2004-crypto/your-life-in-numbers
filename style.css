@@ -205,13 +205,6 @@ input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); curso
 .ad-slot:empty { display: none; }   /* nothing shown until an ad is mounted */
 .ad-slot:has(ins[data-ad-status="unfilled"]) { display: none; }   /* no gap if Google returns no ad */
 
-/* ===== Donations ===== */
-.donate-box { text-align: center; margin: 18px 0 6px; padding-top: 16px; border-top: 1px solid var(--card-border); }
-.donate-box p { color: var(--muted); margin-bottom: 10px; }
-.donate-btn { display: inline-block; background: var(--good); color: #06281d; font-weight: 700; padding: 11px 24px; border-radius: 999px; text-decoration: none; }
-.donate-btn:hover { filter: brightness(1.12); }
-.footer a#donate-footer { color: var(--good); }
-
 /* ===== Info / content section ===== */
 .info { margin-top: 8px; }
 .info-block h2 { font-size: 1.35rem; margin-bottom: 12px; }

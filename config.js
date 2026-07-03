@@ -26,14 +26,6 @@ window.SITE_CONFIG = {
     }
   },
 
-  // -------------------- DONATIONS (Stripe Payment Link) --------------------
-  // Create a Payment Link in your Stripe dashboard (type: "Customers choose
-  // what to pay"), then paste its URL below. The "buy me a coffee" buttons
-  // appear automatically. Leave empty = no donation buttons shown.
-  donations: {
-    paymentLink: ""   // e.g. "https://donate.stripe.com/xxxxxxxx"
-  },
-
   // -------------------- GOOGLE ANALYTICS (visitor stats) --------------------
   analytics: {
     enabled: false,                 // set to true once you have the code
