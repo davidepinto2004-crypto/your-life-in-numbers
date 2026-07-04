@@ -286,7 +286,14 @@
     container.innerHTML = `<ins class="adsbygoogle" style="display:block"
       data-ad-client="${ads.publisherId}" data-ad-slot="${slotId}"
       data-ad-format="auto" data-full-width-responsive="true"></ins>`;
-    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    // Ask Google for the ad only once the slot actually has a width, otherwise
+    // AdSense throws "No slot size for availableWidth=0" and never fills it.
+    let tries = 0;
+    const requestAd = () => {
+      if (container.offsetWidth < 1 && tries++ < 60) { requestAnimationFrame(requestAd); return; }
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    };
+    requestAnimationFrame(requestAd);
   }
   function mountAds() { document.querySelectorAll(".ad-slot").forEach(mountAd); }
 
